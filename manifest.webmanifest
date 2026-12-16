@@ -1,17 +1,1 @@
-{
-  "name": "AI Music Studio",
-  "short_name": "AI Music",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b0b12",
-  "theme_color": "#10101a",
-  "description": "Prywatne studio do przygotowywania utworów i promptów dla Suno.",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"AI Music Studio","short_name":"Music Studio","start_url":"./","scope":"./","display":"standalone","background_color":"#0b1020","theme_color":"#111827","description":"Prywatne studio do przygotowywania promptów dla Suno","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

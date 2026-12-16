@@ -1,156 +1,106 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#10101a">
-  <meta name="description" content="Prywatne mobilne studio do przygotowywania piosenek i promptów dla Suno.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>AI Music Studio</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b0b12;--panel:#151522;--panel2:#1d1d2c;--line:#303047;--txt:#f5f4ff;--muted:#aaa9bf;--accent:#a78bfa;--accent2:#7c3aed;--good:#67e8b5}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#34245a 0,transparent 42%),var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-    header{padding:24px 18px 16px;position:sticky;top:0;background:#0b0b12eF;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #ffffff12}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#c4b5fd,#7c3aed);display:grid;place-items:center;color:#170d2d;font-size:22px;font-weight:900}
-    h1{font-size:19px;margin:0} header p{margin:2px 0 0;color:var(--muted);font-size:12px}
-    main{max-width:760px;margin:auto;padding:16px 14px 100px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:10px 15px;white-space:nowrap;font-weight:650}.tab.active{background:#33245b;border-color:#7854c8;color:white}
-    .card{background:linear-gradient(180deg,#191927,#13131e);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 14px;box-shadow:0 12px 30px #0002}
-    h2{font-size:18px;margin:0 0 5px} .sub{color:var(--muted);font-size:13px;margin:0 0 15px}
-    label{display:block;font-size:13px;color:#d9d7ea;font-weight:650;margin:13px 0 6px}
-    input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#0d0d17;color:var(--txt);padding:12px;font:inherit;outline:none}
-    textarea{min-height:92px;resize:vertical} input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:750;font-size:14px;background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#160d2b;width:100%;margin-top:14px}
-    .btn.secondary{background:#28283b;color:#f3f0ff;border:1px solid var(--line)}.btn.danger{background:#3a202b;color:#ffc9d5;border:1px solid #633344}
-    .output{white-space:pre-wrap;background:#0b0b14;border:1px dashed #51466f;padding:13px;border-radius:13px;color:#e8e2ff;font-size:13px;min-height:90px}
-    .project{padding:13px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#11111b}.project strong{display:block}.project small{color:var(--muted)}.project-actions{display:flex;gap:8px;margin-top:9px}.project-actions button{flex:1}
-    .notice{font-size:12px;color:var(--muted);border-left:3px solid var(--accent);padding:9px 11px;background:#201b30;border-radius:0 9px 9px 0}
-    .hidden{display:none!important}.pill{display:inline-block;border:1px solid #55457a;color:#d9caff;border-radius:999px;padding:4px 9px;font-size:11px;margin:2px}
-    footer{text-align:center;color:#77768c;font-size:11px;padding:18px}
-    @media(min-width:620px){main{padding-top:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
-  </style>
-</head>
-<body>
-<header><div class="brand"><div class="logo">♫</div><div><h1>AI MUSIC STUDIO</h1><p>Twoje prywatne studio • Android edition</p></div></div></header>
-<main>
-  <nav class="tabs" aria-label="Nawigacja">
-    <button class="tab active" data-tab="create">Kreator</button>
-    <button class="tab" data-tab="library">Moje projekty</button>
-    <button class="tab" data-tab="help">Instrukcja</button>
-  </nav>
-
-  <section id="create">
-    <div class="card">
-      <h2>Stwórz nowy utwór</h2><p class="sub">Opisz pomysł. Studio przygotuje uporządkowany prompt do wykorzystania w Suno.</p>
-      <label for="title">Nazwa projektu</label><input id="title" placeholder="np. Ostatni taniec">
-      <label for="idea">O czym ma być piosenka?</label><textarea id="idea" placeholder="Opisz historię, emocje, obrazy lub przesłanie..."></textarea>
-      <div class="grid">
-        <div><label for="genre">Gatunek</label><select id="genre"><option>Pop</option><option>Pop-rock</option><option>Dance / EDM</option><option>Rock</option><option>Hip-hop</option><option>Rap</option><option>R&B / Soul</option><option>Disco</option><option>Ballada</option><option>Folk</option><option> muzyka filmowa</option><option>Inny / eksperymentalny</option></select></div>
-        <div><label for="vocal">Wokal</label><select id="vocal"><option>Wokal żeński</option><option>Wokal męski</option><option>Duet damsko-męski</option><option>Chór</option><option>Instrumentalny, bez wokalu</option></select></div>
-        <div><label for="mood">Nastrój</label><select id="mood"><option>Emocjonalny i poruszający</option><option>Radosny i energetyczny</option><option>Romantyczny</option><option>Mroczny i tajemniczy</option><option>Motywujący i triumfalny</option><option>Nostalgiczny</option><option>Spokojny i refleksyjny</option></select></div>
-        <div><label for="tempo">Tempo</label><select id="tempo"><option>Średnie</option><option>Wolne</option><option>Szybkie</option><option>Taneczne</option><option>Dynamiczne, zmienne</option></select></div>
-      </div>
-      <label for="instruments">Instrumenty / brzmienie (opcjonalnie)</label><input id="instruments" placeholder="np. fortepian, gitara, syntezatory, smyczki">
-      <label for="structure">Dodatkowe wskazówki (opcjonalnie)</label><textarea id="structure" placeholder="np. mocny refren, krótkie intro, narastające zakończenie..."></textarea>
-      <label for="lyrics">Własny tekst piosenki (opcjonalnie)</label><textarea id="lyrics" placeholder="Wklej tekst, jeśli już go masz. Jeśli zostawisz puste pole, prompt poprosi Suno o stworzenie tekstu na podstawie pomysłu."></textarea>
-      <button class="btn" id="generate">Przygotuj prompt do Suno</button>
-    </div>
-    <div class="card">
-      <h2>Twój prompt</h2><p class="sub">Skopiuj go i wklej w Suno w trybie Custom lub odpowiednim polu opisu.</p>
-      <div id="prompt" class="output">Tutaj pojawi się prompt po wypełnieniu kreatora.</div>
-      <div class="grid"><button class="btn secondary" id="copy">Kopiuj prompt</button><button class="btn secondary" id="save">Zapisz projekt</button></div>
-      <button class="btn" id="openSuno">Otwórz Suno</button>
-      <p class="notice">Suno otworzy się w osobnej karcie. Wklej skopiowany prompt i wygeneruj utwór na swoim koncie. Ta wersja aplikacji nie wysyła żądań do nieoficjalnego API Suno.</p>
-    </div>
-  </section>
-
-  <section id="library" class="hidden">
-    <div class="card"><h2>Moje projekty</h2><p class="sub">Projekty są zapisywane lokalnie w pamięci przeglądarki tego telefonu.</p><div id="projects"><p class="sub">Nie masz jeszcze zapisanych projektów.</p></div><button class="btn danger" id="clear">Usuń wszystkie projekty</button></div>
-  </section>
-
-  <section id="help" class="hidden">
-    <div class="card"><h2>Uruchomienie na Androidzie</h2>
-      <ol>
-        <li>Otwórz adres strony wdrożonej przez GitHub Pages lub inny hosting HTTPS w Chrome.</li>
-        <li>Dotknij menu Chrome (trzy kropki).</li>
-        <li>Wybierz „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”, jeśli ta opcja jest dostępna.</li>
-        <li>Uruchamiaj studio ikoną z ekranu głównego.</li>
-      </ol>
-      <h2>Praca z Suno</h2>
-      <ol>
-        <li>Wypełnij kreator i wybierz „Przygotuj prompt do Suno”.</li>
-        <li>Wybierz „Kopiuj prompt”.</li>
-        <li>Otwórz Suno, zaloguj się i przejdź do tworzenia muzyki.</li>
-        <li>Wklej opis stylu w polu stylu, a własny tekst – w polu tekstu, jeśli korzystasz z trybu Custom.</li>
-        <li>Po wygenerowaniu pobierz audio z Suno i zachowaj je w swojej bibliotece plików telefonu.</li>
-      </ol>
-      <p class="notice">Projekty tekstowe są przechowywane na tym urządzeniu i w tej przeglądarce. Wyczyszczenie danych przeglądarki może je usunąć. Wykonuj kopie ważnych tekstów.</p>
-    </div>
-  </section>
-  <footer>AI Music Studio • prywatny prototyp • v1.0</footer>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="Prywatne studio do przygotowywania promptów dla Suno">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>AI Music Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#f4f6fb;--muted:#aab5ca;--accent:#8b9cff;--line:#34415d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111a31,#090d18 65%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}.logo{width:44px;height:44px}.top h1{font-size:1.35rem;margin:0}.top p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.card{background:rgba(21,29,49,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+h2{font-size:1.05rem;margin:0 0 14px}label{display:block;font-weight:650;margin:13px 0 6px}small,.hint{color:var(--muted);font-size:.88rem}
+input,select,textarea{width:100%;border:1px solid #465574;border-radius:11px;background:#0d1528;color:var(--text);padding:12px;font:inherit}
+textarea{min-height:90px;resize:vertical}select{min-height:48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid #536487;border-radius:999px;padding:8px 12px;background:#202d49;color:#eaf0ff;font-size:.9rem}.chip[aria-pressed=true]{background:#596bd0;border-color:#aab4ff}
+button{border:0;border-radius:12px;padding:13px 16px;font:700 1rem system-ui;cursor:pointer}.primary{background:#8797ff;color:#10162a;width:100%;margin-top:14px}.secondary{background:#263451;color:#fff;border:1px solid #52617f}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1}
+#result{min-height:155px}.notice{padding:11px 13px;border-radius:11px;background:#2a263c;border:1px solid #625486;color:#e6ddff;font-size:.9rem;margin-top:12px}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.saved:last-child{border:0}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:15px}main{padding:16px 12px 36px}}
+</style></head>
+<body><main>
+<header class="top"><img class="logo" src="icon.svg" alt=""><div><h1>AI Music Studio</h1><p>Twoje studio do przygotowywania utworów w Suno</p></div></header>
+<section class="card">
+<h2>1. Pomysł na piosenkę</h2>
+<label for="title">Tytuł utworu</label><input id="title" placeholder="np. Ostatni taniec">
+<label for="idea">O czym ma być piosenka?</label><textarea id="idea" placeholder="Opisz po polsku temat, historię lub emocje..."></textarea>
+<div class="grid">
+<div><label for="genre">Główny gatunek</label><select id="genre">
+<option value="Pop">Pop</option><option value="Rock">Rock</option><option value="Pop rock">Pop rock</option><option value="Dance pop">Dance pop</option><option value="Disco polo">Disco polo</option><option value="Hip-hop">Hip-hop</option><option value="R&B">R&B</option><option value="Country">Country</option><option value="Jazz">Jazz</option><option value="Blues">Blues</option><option value="Electronic">Elektroniczna</option><option value="Cinematic orchestral">Muzyka filmowa / orkiestrowa</option><option value="Folk">Folk</option><option value="Metal">Metal</option><option value="Reggae">Reggae</option><option value="Acoustic">Akustyczna</option>
+</select></div>
+<div><label for="vocal">Wokal</label><select id="vocal"><option value="Male lead vocals">Męski</option><option value="Female lead vocals">Żeński</option><option value="Male and female duet">Duet</option><option value="Choir vocals">Chór</option><option value="Instrumental, no vocals">Instrumentalny – bez wokalu</option></select></div>
+<div><label for="mood">Nastrój</label><select id="mood"><option value="Emotional and heartfelt">Wzruszający</option><option value="Joyful and uplifting">Radosny</option><option value="Romantic and warm">Romantyczny</option><option value="Melancholic and nostalgic">Melancholijny</option><option value="Energetic and powerful">Energetyczny</option><option value="Dark and mysterious">Mroczny</option><option value="Epic and cinematic">Epicki</option><option value="Peaceful and relaxing">Spokojny</option></select></div>
+<div><label for="tempo">Tempo</label><select id="tempo"><option value="Medium tempo">Średnie</option><option value="Slow tempo">Wolne</option><option value="Upbeat fast tempo">Szybkie</option></select></div>
+</div>
+</section>
+<section class="card">
+<h2>2. Styl muzyczny – wybierz lub opisz własny</h2>
+<p class="hint">Możesz wybrać kilka gotowych inspiracji i dopisać własne wskazówki po polsku.</p>
+<label>Gotowe opisy stylu (możesz zaznaczyć kilka)</label>
+<div class="chips" id="styleChoices">
+<button type="button" class="chip" data-style="1980s inspired sound, nostalgic synths and gated drums" aria-pressed="false">Lata 80.</button>
+<button type="button" class="chip" data-style="Modern radio-ready production, catchy hooks and polished arrangement" aria-pressed="false">Nowoczesne radio</button>
+<button type="button" class="chip" data-style="Acoustic guitar-led arrangement, intimate and organic sound" aria-pressed="false">Akustycznie</button>
+<button type="button" class="chip" data-style="Big cinematic arrangement, sweeping strings and dramatic dynamics" aria-pressed="false">Filmowo i epicko</button>
+<button type="button" class="chip" data-style="Vintage analog warmth, tape saturation and retro production" aria-pressed="false">Retro / vintage</button>
+<button type="button" class="chip" data-style="Live band feel, expressive performance and natural room ambience" aria-pressed="false">Brzmienie na żywo</button>
+<button type="button" class="chip" data-style="Deep bass, punchy drums and contemporary electronic textures" aria-pressed="false">Mocny bas i elektronika</button>
+<button type="button" class="chip" data-style="Intimate piano ballad with expressive vocal performance" aria-pressed="false">Ballada fortepianowa</button>
+<button type="button" class="chip" data-style="Dancefloor-ready rhythm, driving beat and bright synth layers" aria-pressed="false">Tanecznie</button>
+<button type="button" class="chip" data-style="Raw guitar riffs, energetic drums and powerful rock dynamics" aria-pressed="false">Mocny rock</button>
+</div>
+<label for="customStyle">Twój własny opis stylu (po polsku)</label>
+<textarea id="customStyle" placeholder="np. Ciepłe brzmienie lat 90., delikatna gitara akustyczna, mocny refren i stopniowo narastająca perkusja..."></textarea>
+<div class="notice"><strong>Ważne:</strong> gotowe opisy są automatycznie dodawane po angielsku. Własny opis pozostaje w oryginalnym języku. Do automatycznego tłumaczenia dowolnego tekstu potrzebne jest bezpieczne połączenie z usługą AI — ta wersja nie wysyła Twoich danych do zewnętrznego tłumacza.</div>
+</section>
+<section class="card">
+<h2>3. Dodatkowe ustawienia</h2>
+<div class="grid"><div><label for="instruments">Instrumenty (po polsku lub angielsku)</label><input id="instruments" placeholder="np. fortepian, gitara, smyczki"></div><div><label for="structure">Struktura utworu</label><select id="structure"><option value="Verse, pre-chorus, powerful chorus, second verse, bridge and final chorus">Zwrotki, refren, mostek</option><option value="Intro, verse, chorus, verse, chorus, outro">Intro, zwrotka, refren, outro</option><option value="Gradual build-up, emotional climax and powerful finale">Narastanie i wielki finał</option><option value="自由-form instrumental arrangement">Swobodna forma instrumentalna</option></select></div></div>
+<label for="lyrics">Tekst piosenki (opcjonalnie)</label><textarea id="lyrics" placeholder="Wklej własny tekst po polsku albo zostaw puste pole, aby Suno stworzyło tekst."></textarea>
+<button class="primary" id="make">Przygotuj prompt do Suno</button>
+</section>
+<section class="card">
+<h2>4. Gotowy prompt</h2>
+<textarea id="result" readonly placeholder="Tutaj pojawi się prompt do skopiowania..."></textarea>
+<div class="actions"><button class="secondary" id="copy">Kopiuj prompt</button><button class="secondary" id="openSuno">Otwórz Suno</button></div>
+<p class="hint" id="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Zapisane projekty</h2><p class="hint">Projekty są zapisywane lokalnie w tej przeglądarce na Twoim urządzeniu.</p>
+<div class="actions"><button class="secondary" id="save">Zapisz bieżący projekt</button><button class="secondary" id="clear">Wyczyść formularz</button></div>
+<div id="savedList"></div>
+</section>
+<footer class="hint">AI Music Studio • Wersja 2.0 • Narzędzie pomocnicze do pracy z Suno</footer>
 </main>
 <script>
-const $ = id => document.getElementById(id);
-let currentPrompt = "";
-let currentProject = null;
-document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));
-  ["create","library","help"].forEach(id=>$(id).classList.toggle("hidden",id!==btn.dataset.tab));
-  if(btn.dataset.tab==="library") renderProjects();
-}));
-function makePrompt(){
-  const title=$("title").value.trim() || "Nowy utwór";
-  const idea=$("idea").value.trim() || "Utwór opowiadający wyrazistą historię i budujący emocje.";
-  const lyrics=$("lyrics").value.trim();
-  const details=$("structure").value.trim();
-  const instruments=$("instruments").value.trim();
-  const lines=[
-    "Create an original song.",
-    "Concept / story: "+idea,
-    "Genre: "+$("genre").value+".",
-    "Vocal: "+$("vocal").value+".",
-    "Mood: "+$("mood").value+".",
-    "Tempo: "+$("tempo").value+".",
-    instruments ? "Instrumentation and sound: "+instruments+"." : "",
-    details ? "Arrangement notes: "+details : "",
-    lyrics ? "Use the following lyrics as the song lyrics. Preserve their meaning:\n"+lyrics : "Write original lyrics based on the concept, with a memorable chorus, clear verses and a natural song structure.",
-    "Aim for a polished, coherent production, a memorable melodic hook, balanced arrangement and a satisfying ending."
-  ].filter(Boolean);
-  currentPrompt=lines.join("\n\n");
-  currentProject={id:Date.now(),title,created:new Date().toISOString(),prompt:currentPrompt,idea,lyrics};
-  $("prompt").textContent=currentPrompt;
+const $=id=>document.getElementById(id);
+const selectedStyles=()=>[...document.querySelectorAll('.chip[aria-pressed="true"]')].map(b=>b.dataset.style);
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+function buildPrompt(){
+ const title=$('title').value.trim(), idea=$('idea').value.trim(), genre=$('genre').value, vocal=$('vocal').value, mood=$('mood').value, tempo=$('tempo').value;
+ const styles=selectedStyles(), custom=$('customStyle').value.trim(), instruments=$('instruments').value.trim(), structure=$('structure').value, lyrics=$('lyrics').value.trim();
+ let parts=[genre+' music',vocal,mood,tempo,...styles];
+ if(instruments) parts.push('Instrumentation: '+instruments);
+ parts.push('Song structure: '+structure);
+ if(custom) parts.push('Additional style direction supplied by the user in Polish (preserve its intended meaning): "'+custom.replace(/"/g,"'")+'"');
+ if(idea) parts.push('Song theme and story: "'+idea.replace(/"/g,"'")+'"');
+ parts.push('Professional, coherent arrangement, clear mix, polished studio production.');
+ if(title) parts.push('Suggested song title: "'+title.replace(/"/g,"'")+'"');
+ let out=parts.join(', ')+'.';
+ if(lyrics) out+='\n\n[LYRICS]\n'+lyrics;
+ $('result').value=out;
+ $('status').textContent='Prompt przygotowany. Gotowe style są po angielsku; własne opisy i temat pozostają w języku, w którym je wpisano.';
 }
-$("generate").addEventListener("click",makePrompt);
-$("copy").addEventListener("click",async()=>{
-  if(!currentPrompt){makePrompt();}
-  try{await navigator.clipboard.writeText(currentPrompt);$("copy").textContent="Skopiowano ✓";setTimeout(()=>$("copy").textContent="Kopiuj prompt",1600);}
-  catch(e){const r=document.createRange();r.selectNodeContents($("prompt"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Zaznaczono – wybierz Kopiuj";}
-});
-$("save").addEventListener("click",()=>{
-  if(!currentPrompt)makePrompt();
-  const list=JSON.parse(localStorage.getItem("aims-projects")||"[]");
-  list.unshift(currentProject);localStorage.setItem("aims-projects",JSON.stringify(list));
-  $("save").textContent="Zapisano ✓";setTimeout(()=>$("save").textContent="Zapisz projekt",1500);
-});
-$("openSuno").addEventListener("click",()=>window.open("https://suno.com/create","_blank","noopener"));
-function renderProjects(){
-  const list=JSON.parse(localStorage.getItem("aims-projects")||"[]");
-  $("projects").innerHTML="";
-  if(!list.length){$("projects").innerHTML='<p class="sub">Nie masz jeszcze zapisanych projektów.</p>';return;}
-  list.forEach(p=>{
-    const el=document.createElement("div");el.className="project";
-    const title=document.createElement("strong");title.textContent=p.title;
-    const date=document.createElement("small");date.textContent=new Date(p.created).toLocaleString("pl-PL");
-    const preview=document.createElement("p");preview.className="sub";preview.textContent=p.idea||"";
-    const actions=document.createElement("div");actions.className="project-actions";
-    const load=document.createElement("button");load.className="btn secondary";load.textContent="Wczytaj";
-    load.addEventListener("click",()=>{$("title").value=p.title;$("idea").value=p.idea||"";$("lyrics").value=p.lyrics||"";currentPrompt=p.prompt;$("prompt").textContent=p.prompt;document.querySelector('[data-tab="create"]').click();});
-    const del=document.createElement("button");del.className="btn danger";del.textContent="Usuń";
-    del.addEventListener("click",()=>{localStorage.setItem("aims-projects",JSON.stringify(list.filter(x=>x.id!==p.id)));renderProjects();});
-    actions.append(load,del);el.append(title,date,preview,actions);$("projects").append(el);
-  });
-}
-$("clear").addEventListener("click",()=>{if(confirm("Usunąć wszystkie zapisane projekty z tej przeglądarki?")){localStorage.removeItem("aims-projects");renderProjects();}});
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+$('make').addEventListener('click',buildPrompt);
+$('copy').addEventListener('click',async()=>{if(!$('result').value)buildPrompt();try{await navigator.clipboard.writeText($('result').value);$('status').textContent='Prompt skopiowany. Możesz wkleić go w Suno.'}catch(e){$('result').select();$('status').textContent='Zaznaczyłem prompt. Przytrzymaj tekst i wybierz Kopiuj.'}});
+$('openSuno').addEventListener('click',()=>window.open('https://suno.com/create','_blank','noopener'));
+function data(){return Object.fromEntries(['title','idea','genre','vocal','mood','tempo','customStyle','instruments','structure','lyrics'].map(k=>[k,$(k).value]).concat([['styles',selectedStyles()]]));}
+function load(d){Object.keys(d).forEach(k=>{if(k==='styles')return;if($(k))$(k).value=d[k]??''});document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',d.styles?.includes(b.dataset.style)?'true':'false'));buildPrompt();}
+function projects(){try{return JSON.parse(localStorage.getItem('aims-v2-projects')||'[]')}catch{return[]}}
+function renderSaved(){let p=projects();$('savedList').innerHTML='';if(!p.length){$('savedList').innerHTML='<p class="hint">Brak zapisanych projektów.</p>';return}p.forEach((x,i)=>{let div=document.createElement('div');div.className='saved';let name=document.createElement('span');name.textContent=x.name||'Bez tytułu';let group=document.createElement('div');let open=document.createElement('button');open.className='secondary';open.textContent='Wczytaj';open.onclick=()=>load(x.data);let del=document.createElement('button');del.className='secondary';del.textContent='Usuń';del.onclick=()=>{let a=projects();a.splice(i,1);localStorage.setItem('aims-v2-projects',JSON.stringify(a));renderSaved()};group.append(open,del);div.append(name,group);$('savedList').append(div)})}
+$('save').onclick=()=>{let a=projects();a.unshift({name:$('title').value.trim()||'Bez tytułu',data:data()});localStorage.setItem('aims-v2-projects',JSON.stringify(a.slice(0,30)));renderSaved();$('status').textContent='Projekt zapisany na tym urządzeniu.'};
+$('clear').onclick=()=>{document.querySelectorAll('input,textarea').forEach(e=>e.value='');$('genre').value='Pop';$('vocal').value='Male lead vocals';$('mood').value='Emotional and heartfelt';$('tempo').value='Medium tempo';$('structure').selectedIndex=0;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('status').textContent='Formularz wyczyszczony.';$('result').value=''};
+renderSaved();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
